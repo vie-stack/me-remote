@@ -1,0 +1,249 @@
+{
+  "format": 1,
+  "shutOut": { "shops": [], "products": [], "words": [] },
+  "markets": {
+    "vn": {
+      "countries": ["VN"],
+      "shop": "shopee",
+      "affiliate": { "code": "17397170520", "on": false },
+      "pictures": false,
+      "upgrades": true,
+      "brands": [
+        {
+          "id": "samsung",
+          "name": "Samsung",
+          "vi": "TV Tizen",
+          "en": "Tizen TVs",
+          "address": "https://shopee.vn/samsung_official_store",
+          "checked": "2026-12-30"
+        },
+        {
+          "id": "lg",
+          "name": "LG",
+          "vi": "TV webOS",
+          "en": "webOS TVs",
+          "address": "https://shopee.vn/lg_official_store",
+          "checked": "2026-12-30"
+        },
+        {
+          "id": "sony",
+          "name": "Sony",
+          "vi": "Google TV",
+          "en": "Google TV",
+          "words": "TV Sony",
+          "checked": "2026-12-30"
+        },
+        {
+          "id": "tcl",
+          "name": "TCL",
+          "vi": "Google TV",
+          "en": "Google TV",
+          "words": "TV TCL",
+          "checked": "2026-12-30"
+        },
+        {
+          "id": "xiaomi",
+          "name": "Xiaomi",
+          "vi": "Google TV",
+          "en": "Google TV",
+          "words": "TV Xiaomi",
+          "checked": "2026-12-30"
+        },
+        {
+          "id": "toshiba",
+          "name": "Toshiba",
+          "vi": "TV VIDAA",
+          "en": "VIDAA TVs",
+          "words": "TV Toshiba",
+          "checked": "2026-12-30"
+        },
+        {
+          "id": "hisense",
+          "name": "Hisense",
+          "vi": "TV VIDAA",
+          "en": "VIDAA TVs",
+          "address": "https://shopee.vn/hisenseofficialstore",
+          "checked": "2026-12-30"
+        },
+        {
+          "id": "apple",
+          "name": "Apple",
+          "vi": "Điện thoại, máy tính",
+          "en": "Phones, computers",
+          "address": "https://shopee.vn/apple_flagship_store",
+          "checked": "2026-12-30"
+        }
+      ],
+      "picks": { "on": true, "products": [] },
+      "searches": {
+        "on": true,
+        "checked": "2026-12-30",
+        "cards": [
+          {
+            "id": "tv-43",
+            "kind": "tv",
+            "drawing": "tv",
+            "vi": { "name": "TV 43 inch" },
+            "en": { "name": "43-inch TVs" },
+            "words": "TV 43 inch"
+          },
+          {
+            "id": "tv-55",
+            "kind": "tv",
+            "drawing": "tv",
+            "vi": { "name": "TV 55 inch" },
+            "en": { "name": "55-inch TVs" },
+            "words": "TV 55 inch"
+          },
+          {
+            "id": "tv-65",
+            "kind": "tv",
+            "drawing": "tv",
+            "vi": { "name": "TV 65 inch" },
+            "en": { "name": "65-inch TVs" },
+            "words": "TV 65 inch"
+          },
+          {
+            "id": "mount",
+            "kind": "mount",
+            "drawing": "stand",
+            "vi": { "name": "Giá treo TV" },
+            "en": { "name": "TV mounts" },
+            "words": "giá treo tivi"
+          },
+          {
+            "id": "soundbar",
+            "drawing": "sound",
+            "vi": { "name": "Loa thanh" },
+            "en": { "name": "Soundbars" },
+            "words": "Loa thanh TV"
+          },
+          {
+            "id": "hdmi",
+            "kind": "hdmi",
+            "drawing": "cable",
+            "vi": { "name": "Cáp HDMI 2.1" },
+            "en": { "name": "HDMI 2.1 cables" },
+            "words": "Cáp HDMI 2.1"
+          },
+          {
+            "id": "box",
+            "kind": "box",
+            "drawing": "tv-box",
+            "vi": { "name": "TV box Google TV" },
+            "en": { "name": "TV boxes with Google TV" },
+            "hidden": true,
+            "words": "Xiaomi TV Box Google TV"
+          }
+        ]
+      },
+      "search": {
+        "from": "shopee",
+        "rating": 4.8
+      },
+      "kinds": [
+        {
+          "id": "tv",
+          "drawing": "tv",
+          "vi": { "label": "TV", "text": "TV thông minh thuộc hãng ứng dụng này có hỗ trợ.", "untried": "Chưa thử với đúng máy này." },
+          "en": { "label": "TV", "text": "A smart TV of a maker that this app supports.", "untried": "Not tried with this very model." },
+          "words": ["smart tivi samsung", "google tivi sony", "smart tivi lg", "smart tivi hisense"],
+          "must": [["tivi", "tv"], ["samsung", "sony", "lg", "hisense"]],
+          "mustNot": ["điều khiển", "remote", "giá treo", "kệ", "chân đế", "khung", "cáp", "dây", "màn hình máy tính", "loa", "box"],
+          "price": [3000000, 60000000],
+          "sales": 50,
+          "most": 4
+        },
+        {
+          "id": "mount",
+          "drawing": "stand",
+          "vi": { "label": "Giá treo TV", "text": "Để treo TV lên tường. Xem cỡ màn hình và khoảng cách lỗ vít VESA trước khi mua." },
+          "en": { "label": "TV mount", "text": "To hang a TV on the wall. Check the screen size and the VESA holes before you buy." },
+          "words": ["giá treo tivi"],
+          "must": [["giá treo", "khung treo"], ["tivi", "tv"]],
+          "mustNot": ["máy chiếu", "loa", "điện thoại"],
+          "price": [80000, 3000000],
+          "sales": 100,
+          "most": 3
+        },
+        {
+          "id": "hdmi",
+          "drawing": "cable",
+          "vi": { "label": "Cáp HDMI", "text": "Để nối TV box, đầu phát hoặc máy tính với TV." },
+          "en": { "label": "HDMI cable", "text": "To connect a TV box, a player or a computer to a TV." },
+          "words": ["cáp hdmi 2.1", "dây hdmi 4k"],
+          "must": [["cáp", "dây"], ["hdmi"]],
+          "mustNot": ["bộ chia", "bộ gộp", "chuyển đổi", "adapter", "đầu nối"],
+          "price": [40000, 1000000],
+          "sales": 100,
+          "most": 3
+        },
+        {
+          "id": "box",
+          "drawing": "tv-box",
+          "vi": { "label": "TV box", "text": "Cắm vào TV để có Android TV hoặc Google TV, loại ứng dụng này ghép nối được qua Wi-Fi.", "untried": "Mới thử ghép nối với TV Android, chưa thử với hộp này." },
+          "en": { "label": "TV box", "text": "Plugs into a TV and brings Android TV or Google TV, which this app pairs with over Wi-Fi.", "untried": "Only pairing was tried, with an Android TV; not tried with this box." },
+          "words": ["tv box google tv", "android tv box xiaomi"],
+          "must": [["box", "stick", "streamer"], ["google tv", "android tv", "androidtv", "googletv"]],
+          "mustNot": ["điều khiển", "remote", "nguồn", "ốp"],
+          "makers": ["xiaomi", "fpt", "vnpt", "viettel", "sei robotics"],
+          "price": [500000, 5000000],
+          "sales": 50,
+          "most": 3
+        }
+      ]
+    },
+    "world": {
+      "countries": ["*"],
+      "shop": "aliexpress",
+      "affiliate": { "on": false },
+      "pictures": false,
+      "brands": [],
+      "picks": { "on": true, "products": [] },
+      "search": {
+        "from": "aliexpress",
+        "rating": 95,
+        "sendTo": ["US", "GB", "DE", "FR", "ES", "BR", "KR", "JP", "AU", "CA"]
+      },
+      "kinds": [
+        {
+          "id": "mount",
+          "drawing": "stand",
+          "vi": { "label": "Giá treo TV", "text": "Để treo TV lên tường. Xem cỡ màn hình và khoảng cách lỗ vít VESA trước khi mua." },
+          "en": { "label": "TV mount", "text": "To hang a TV on the wall. Check the screen size and the VESA holes before you buy." },
+          "words": ["tv wall mount vesa"],
+          "must": [["mount", "bracket"], ["tv"]],
+          "mustNot": ["projector", "speaker", "soundbar", "remote", "box"],
+          "price": [8, 150],
+          "sales": 100,
+          "most": 4
+        },
+        {
+          "id": "hdmi",
+          "drawing": "cable",
+          "vi": { "label": "Cáp HDMI", "text": "Để nối TV box, đầu phát hoặc máy tính với TV." },
+          "en": { "label": "HDMI cable", "text": "To connect a TV box, a player or a computer to a TV." },
+          "words": ["hdmi 2.1 cable 8k", "hdmi cable 4k"],
+          "must": [["cable"], ["hdmi"]],
+          "mustNot": ["splitter", "switch", "adapter", "converter", "extender"],
+          "price": [3, 60],
+          "sales": 200,
+          "most": 4
+        },
+        {
+          "id": "box",
+          "drawing": "tv-box",
+          "vi": { "label": "TV box", "text": "Cắm vào TV để có Android TV hoặc Google TV, loại ứng dụng này ghép nối được qua Wi-Fi.", "untried": "Mới thử ghép nối với TV Android, chưa thử với hộp này." },
+          "en": { "label": "TV box", "text": "Plugs into a TV and brings Android TV or Google TV, which this app pairs with over Wi-Fi.", "untried": "Only pairing was tried, with an Android TV; not tried with this box." },
+          "words": ["google tv box xiaomi", "google tv box thomson"],
+          "must": [["box", "stick", "streamer"], ["google tv", "android tv"]],
+          "mustNot": ["remote", "case", "charger", "adapter"],
+          "makers": ["xiaomi", "thomson", "homatics", "strong", "nokia"],
+          "price": [25, 200],
+          "sales": 50,
+          "most": 4
+        }
+      ]
+    }
+  }
+}

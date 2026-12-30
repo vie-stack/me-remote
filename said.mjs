@@ -1,0 +1,42 @@
+// What is wrong with a file, in a sentence for the owner.
+import { HOSTS, MOST } from "./read.mjs";
+
+const SAID = {
+  size: `Tệp lớn hơn ${MOST.size / 1024} KB. / The file is larger than ${MOST.size / 1024} KB.`,
+  json: "Không phải JSON đúng: thường là thiếu hay thừa một dấu phẩy, hoặc thiếu ngoặc. / Not valid JSON: usually a comma or a bracket.",
+  format: 'Thiếu "format": 1, "shop", "brands" hoặc "products". / "format": 1, "shop", "brands" or "products" is missing.',
+  entry: "Không phải một món. / Not an entry.",
+  id: "id thiếu hoặc sai: chỉ chữ thường không dấu, số và dấu gạch ngang. / The id is missing or wrong: lower-case letters, digits and hyphens.",
+  twice: "id này đã có ở trên. / This id is used above.",
+  many: `Quá nhiều: tối đa ${MOST.brands} thương hiệu và ${MOST.products} sản phẩm. / Too many: ${MOST.brands} brands and ${MOST.products} products at most.`,
+  text: "Thiếu chữ. / The text is missing.",
+  long: `Chữ quá dài: thương hiệu ${MOST.brand}, dòng của nó ${MOST.note}; sản phẩm: name ${MOST.name}, text ${MOST.text}, label ${MOST.label}, untried ${MOST.untried} ký tự. / The text is too long.`,
+  plain: "Chỉ được chữ thường: không xuống dòng, không < >, không địa chỉ web. / Plain text alone: no new line, no < >, no web address.",
+  price: "Không ghi giá. / No prices.",
+  both: 'Cần có ở cả vi và en, hoặc không ở đâu cả. / It is needed in both vi and en, or in neither.',
+  one: "Một thương hiệu chỉ có một link: Shopee hoặc Lazada. / A brand has one link: Shopee or Lazada.",
+  drawing: "Không có hình này: xem danh sách trong README. / There is no such drawing: see the README.",
+  link: "Link sai: phải bắt đầu bằng https:// và là link chép nguyên từ sàn. / The link is wrong: https://, as the shop gives it.",
+  host: `Không phải địa chỉ của sàn. Shopee: ${HOSTS.shopee.join(", ")}. Lazada: ${HOSTS.lazada.join(", ")}. / Not one of the shop's addresses.`,
+  inner: "Link này dẫn tiếp sang nơi khác ngoài sàn. / This link leads on to somewhere else.",
+  sub: "Bỏ phần sub id khỏi link. / Take the sub id out of the link.",
+  page: "Trên shopee.vn chỉ nhận trang một gian hàng, một món, hoặc trang tìm trong Shopee Mall đúng dạng đã chốt. / On shopee.vn, a store's page, a product's, or a search of Shopee Mall in its one form.",
+  mall: 'Chỉ nhận shop có nhãn Mall: mở trang shop, thấy nhãn Mall rồi ghi "mall": true. / Shopee Mall alone: open the shop, see its Mall mark, then write "mall": true.',
+  code: 'Mã tiếp thị Shopee chỉ gồm chữ số, trong ngoặc kép. / The Shopee affiliate code is digits alone, in quotes.',
+  picture: "Không phải ảnh trên máy chủ ảnh của Shopee; app dùng hình vẽ. / Not a picture on Shopee's own servers; the app shows its drawing.",
+  on: 'Công tắc chỉ là true hoặc false. / A switch is true or false.',
+  none: "Cần ít nhất một link Shopee hoặc Lazada. / At least one link is needed.",
+  hidden: '"hidden" chỉ là true hoặc false. / "hidden" is true or false.',
+  day: "Ngày sai: viết như 2027-01-31, hoặc để trống khi chưa mở link. / The day is wrong: write it as 2027-01-31, or leave it empty until the link was opened.",
+  span: `Ngày cuối phải sau ngày kiểm tra, và cách tối đa ${MOST.days} ngày (thẻ tìm kiếm: ${MOST.searchDays}). / The last day is after the day checked, by ${MOST.days} days at most (a search card: ${MOST.searchDays}).`,
+  future: "Ngày kiểm tra ở tương lai. / The day checked is still to come.",
+  market: "Không phải sàn của thị trường này. / Not a shop of this market.",
+  markets: 'Bảng thị trường sai: tên chỉ chữ thường, nước viết như "VN", hoặc "*". / The table of markets is wrong.',
+  countries: 'Nước gửi tới thiếu hoặc sai: viết như ["US", "DE"]; chỉ cho AliExpress. / The countries it is sent to are missing or wrong.',
+  source: "Thiếu hoặc sai: xem README. / Missing or wrong: see the README.",
+  address: "Cần địa chỉ thường của đúng một món, trên sàn của thị trường này, không phải link rút gọn. / It takes the plain address of one product at this market's shop, no short link.",
+  shut: "Tên có chữ bị loại (words.mjs, hoặc shutOut). / The name holds a word that is shut out.",
+  unknown: "Không có mục tên này: có thể gõ nhầm. / There is no such name: perhaps a typing mistake.",
+};
+
+export const sentence = ({ at, what }) => `\`${at}\`: ${SAID[what] ?? what}`;

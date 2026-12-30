@@ -1,0 +1,350 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "MeRemote: products-<market>.json",
+  "type": "object",
+  "required": [
+    "format",
+    "shop",
+    "brands",
+    "products"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "format": {
+      "const": 1
+    },
+    "shop": {
+      "enum": [
+        "shopee",
+        "aliexpress"
+      ]
+    },
+    "markets": {
+      "type": "object",
+      "description": "Nước nào thuộc thị trường nào. / Which country is in which market.",
+      "maxProperties": 12,
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^([A-Z]{2}|\\*)$"
+        }
+      }
+    },
+    "automatic": {
+      "type": "boolean",
+      "description": "Danh sách do make.mjs viết. / Written by make.mjs."
+    },
+    "pictures": {
+      "type": "boolean",
+      "description": "App được tải ảnh sản phẩm từ Shopee. / The app may load the products' pictures from Shopee."
+    },
+    "upgrades": {
+      "type": "boolean",
+      "description": "App được thêm hàng \"Nâng cấp cho TV nhà bạn\". / The app may add its row \"Upgrades for your TV\"."
+    },
+    "shopeeAffiliate": {
+      "type": "object",
+      "required": [
+        "code",
+        "on"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "type": "string",
+          "pattern": "^\\d{5,20}$",
+          "description": "Mã tiếp thị của bạn ở Shopee, chỉ chữ số. / Your affiliate code with Shopee."
+        },
+        "on": {
+          "type": "boolean",
+          "description": "false tới khi Shopee duyệt ứng dụng làm kênh. / false until Shopee has approved the app as a channel."
+        }
+      }
+    },
+    "brands": {
+      "type": "array",
+      "maxItems": 30,
+      "description": "Thương hiệu: gian hàng, bấm là mở. / Brands: stores.",
+      "items": {
+        "$ref": "#/definitions/brand"
+      }
+    },
+    "products": {
+      "type": "array",
+      "maxItems": 40,
+      "description": "Sản phẩm nổi bật, theo thứ tự này. / Featured products, in this order.",
+      "items": {
+        "$ref": "#/definitions/product"
+      }
+    }
+  },
+  "definitions": {
+    "brand": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "vi",
+        "en",
+        "checked",
+        "until"
+      ],
+      "oneOf": [
+        {
+          "required": [
+            "shopee"
+          ]
+        },
+        {
+          "required": [
+            "lazada"
+          ]
+        },
+        {
+          "required": [
+            "aliexpress"
+          ]
+        }
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 40,
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24,
+          "description": "Tên thương hiệu. / The brand's name."
+        },
+        "picture": {
+          "type": "string",
+          "maxLength": 250,
+          "pattern": "^https://(cf\\.shopee\\.vn/file|down-vn\\.img\\.susercontent\\.com/file|ae01\\.alicdn\\.com/kf|ae-pic-a1\\.aliexpress-media\\.com/kf)/[A-Za-z0-9_./-]+$",
+          "description": "Ảnh của gian hàng trên máy chủ của sàn; không có thì app hiện chữ cái đầu. / The shop's own picture on its server; without one the app shows the first letter."
+        },
+        "vi": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Loại máy, hai ba chữ."
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "The kind of devices, in two or three words."
+        },
+        "shopee": {
+          "type": "string",
+          "maxLength": 1500,
+          "pattern": "^https://(shopee\\.vn|s\\.shopee\\.vn|vn\\.shp\\.ee|shope\\.ee)/[^\\s#<>\"\\\\]+$",
+          "description": "Trang gian hàng, trang món, hoặc trang tìm trong Shopee Mall; app tự gắn mã khi shopeeAffiliate bật. / A store, a product or a search of Shopee Mall; the app adds the code while shopeeAffiliate is on."
+        },
+        "lazada": {
+          "type": "string",
+          "maxLength": 1500,
+          "pattern": "^https://(www\\.lazada\\.vn|s\\.lazada\\.vn|c\\.lazada\\.vn)/[^\\s#<>\"\\\\]+$"
+        },
+        "aliexpress": {
+          "type": "string",
+          "maxLength": 1500,
+          "pattern": "^https://(www\\.aliexpress\\.com|s\\.click\\.aliexpress\\.com)/[^\\s#<>\"\\\\]+$"
+        },
+        "countries": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$"
+          },
+          "description": "Gửi được tới đâu, chỉ cho AliExpress. / Where it is sent to, AliExpress alone."
+        },
+        "checked": {
+          "type": "string",
+          "pattern": "^(20\\d\\d-\\d\\d-\\d\\d)?$",
+          "description": "Để trống khi chưa ai mở link: món chưa hiện. / Empty until somebody opened the links: it is not shown."
+        },
+        "until": {
+          "type": "string",
+          "pattern": "^(20\\d\\d-\\d\\d-\\d\\d)?$",
+          "description": "Để trống khi chưa ai mở link: món chưa hiện. / Empty until somebody opened the links: it is not shown."
+        },
+        "hidden": {
+          "type": "boolean"
+        }
+      }
+    },
+    "product": {
+      "type": "object",
+      "required": [
+        "id",
+        "vi",
+        "en",
+        "drawing",
+        "checked",
+        "until"
+      ],
+      "anyOf": [
+        {
+          "required": [
+            "shopee"
+          ]
+        },
+        {
+          "required": [
+            "lazada"
+          ]
+        },
+        {
+          "required": [
+            "aliexpress"
+          ]
+        }
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 40,
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "vi": {
+          "type": "object",
+          "required": [
+            "name"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 60,
+              "description": "Tên món. / What it is called."
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 140,
+              "description": "Dùng được gì cùng MeRemote. Không ghi giá. Chỉ thẻ tìm kiếm mới bỏ được. / What it is good for with MeRemote. No prices. A search alone may go without."
+            },
+            "label": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 24,
+              "description": "Nhãn nhỏ: dùng để làm gì. / A small label: its use."
+            },
+            "untried": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120,
+              "description": "Đã thử tới đâu. / How far it was tried."
+            }
+          }
+        },
+        "en": {
+          "type": "object",
+          "required": [
+            "name"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 60,
+              "description": "Tên món. / What it is called."
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 140,
+              "description": "Dùng được gì cùng MeRemote. Không ghi giá. Chỉ thẻ tìm kiếm mới bỏ được. / What it is good for with MeRemote. No prices. A search alone may go without."
+            },
+            "label": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 24,
+              "description": "Nhãn nhỏ: dùng để làm gì. / A small label: its use."
+            },
+            "untried": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120,
+              "description": "Đã thử tới đâu. / How far it was tried."
+            }
+          }
+        },
+        "drawing": {
+          "enum": [
+            "remote",
+            "infrared",
+            "tv-box",
+            "tv",
+            "plug",
+            "light",
+            "cable",
+            "stand",
+            "battery",
+            "keyboard",
+            "fan",
+            "air",
+            "sound",
+            "other"
+          ]
+        },
+        "shopee": {
+          "type": "string",
+          "maxLength": 1500,
+          "pattern": "^https://(shopee\\.vn|s\\.shopee\\.vn|vn\\.shp\\.ee|shope\\.ee)/[^\\s#<>\"\\\\]+$",
+          "description": "Trang gian hàng, trang món, hoặc trang tìm trong Shopee Mall; app tự gắn mã khi shopeeAffiliate bật. / A store, a product or a search of Shopee Mall; the app adds the code while shopeeAffiliate is on."
+        },
+        "lazada": {
+          "type": "string",
+          "maxLength": 1500,
+          "pattern": "^https://(www\\.lazada\\.vn|s\\.lazada\\.vn|c\\.lazada\\.vn)/[^\\s#<>\"\\\\]+$"
+        },
+        "aliexpress": {
+          "type": "string",
+          "maxLength": 1500,
+          "pattern": "^https://(www\\.aliexpress\\.com|s\\.click\\.aliexpress\\.com)/[^\\s#<>\"\\\\]+$"
+        },
+        "countries": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$"
+          },
+          "description": "Gửi được tới đâu, chỉ cho AliExpress. / Where it is sent to, AliExpress alone."
+        },
+        "checked": {
+          "type": "string",
+          "pattern": "^(20\\d\\d-\\d\\d-\\d\\d)?$",
+          "description": "Để trống khi chưa ai mở link: món chưa hiện. / Empty until somebody opened the links: it is not shown."
+        },
+        "until": {
+          "type": "string",
+          "pattern": "^(20\\d\\d-\\d\\d-\\d\\d)?$",
+          "description": "Để trống khi chưa ai mở link: món chưa hiện. / Empty until somebody opened the links: it is not shown."
+        },
+        "hidden": {
+          "type": "boolean"
+        },
+        "picture": {
+          "type": "string",
+          "maxLength": 250,
+          "pattern": "^https://(cf\\.shopee\\.vn/file|down-vn\\.img\\.susercontent\\.com/file|ae01\\.alicdn\\.com/kf|ae-pic-a1\\.aliexpress-media\\.com/kf)/[A-Za-z0-9_./-]+$",
+          "description": "Ảnh trên máy chủ của sàn. / The picture on the shop's server."
+        }
+      }
+    }
+  },
+  "description": "Do make.mjs viết từ sources.json; đừng sửa tay. / Written by make.mjs out of sources.json, never by hand."
+}

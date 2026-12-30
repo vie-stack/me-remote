@@ -1,0 +1,43 @@
+# sources.json and the lists are checked at every change, and once a week the links and the days. No key is known here. See README.md.
+name: Check the lists
+on:
+  push:
+  pull_request:
+  schedule:
+    # Monday, 8:23 in Vietnam.
+    - cron: "23 1 * * 1"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  form:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - run: node check.mjs
+      - run: node --test
+
+  weekly:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      issues: write
+    # One at a time, or two would each open an issue.
+    concurrency: weekly
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - run: node check.mjs --weekly="$RUNNER_TEMP/issue.md"
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: bash .github/issue.sh "Danh sách sản phẩm cần xem lại / The list needs a look" "$RUNNER_TEMP/issue.md"

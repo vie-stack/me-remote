@@ -1,0 +1,17 @@
+{
+  "$schema": "./products.schema.json",
+  "format": 1,
+  "shop": "aliexpress",
+  "markets": {
+    "vn": [
+      "VN"
+    ],
+    "world": [
+      "*"
+    ]
+  },
+  "automatic": false,
+  "pictures": false,
+  "brands": [],
+  "products": []
+}

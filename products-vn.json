@@ -1,0 +1,174 @@
+{
+  "$schema": "./products.schema.json",
+  "format": 1,
+  "shop": "shopee",
+  "markets": {
+    "vn": [
+      "VN"
+    ],
+    "world": [
+      "*"
+    ]
+  },
+  "automatic": false,
+  "pictures": false,
+  "upgrades": true,
+  "shopeeAffiliate": {
+    "code": "17397170520",
+    "on": false
+  },
+  "brands": [
+    {
+      "id": "samsung",
+      "name": "Samsung",
+      "vi": "TV Tizen",
+      "en": "Tizen TVs",
+      "shopee": "https://shopee.vn/samsung_official_store",
+      "checked": "2026-12-30",
+      "until": "2027-02-28"
+    },
+    {
+      "id": "lg",
+      "name": "LG",
+      "vi": "TV webOS",
+      "en": "webOS TVs",
+      "shopee": "https://shopee.vn/lg_official_store",
+      "checked": "2026-12-30",
+      "until": "2027-02-28"
+    },
+    {
+      "id": "sony",
+      "name": "Sony",
+      "vi": "Google TV",
+      "en": "Google TV",
+      "shopee": "https://shopee.vn/search?keyword=TV%20Sony&officialMall=true",
+      "checked": "2026-12-30",
+      "until": "2027-06-28"
+    },
+    {
+      "id": "tcl",
+      "name": "TCL",
+      "vi": "Google TV",
+      "en": "Google TV",
+      "shopee": "https://shopee.vn/search?keyword=TV%20TCL&officialMall=true",
+      "checked": "2026-12-30",
+      "until": "2027-06-28"
+    },
+    {
+      "id": "xiaomi",
+      "name": "Xiaomi",
+      "vi": "Google TV",
+      "en": "Google TV",
+      "shopee": "https://shopee.vn/search?keyword=TV%20Xiaomi&officialMall=true",
+      "checked": "2026-12-30",
+      "until": "2027-06-28"
+    },
+    {
+      "id": "toshiba",
+      "name": "Toshiba",
+      "vi": "TV VIDAA",
+      "en": "VIDAA TVs",
+      "shopee": "https://shopee.vn/search?keyword=TV%20Toshiba&officialMall=true",
+      "checked": "2026-12-30",
+      "until": "2027-06-28"
+    },
+    {
+      "id": "hisense",
+      "name": "Hisense",
+      "vi": "TV VIDAA",
+      "en": "VIDAA TVs",
+      "shopee": "https://shopee.vn/hisenseofficialstore",
+      "checked": "2026-12-30",
+      "until": "2027-02-28"
+    },
+    {
+      "id": "apple",
+      "name": "Apple",
+      "vi": "Điện thoại, máy tính",
+      "en": "Phones, computers",
+      "shopee": "https://shopee.vn/apple_flagship_store",
+      "checked": "2026-12-30",
+      "until": "2027-02-28"
+    }
+  ],
+  "products": [
+    {
+      "id": "search-tv-43",
+      "vi": {
+        "name": "TV 43 inch"
+      },
+      "en": {
+        "name": "43-inch TVs"
+      },
+      "drawing": "tv",
+      "shopee": "https://shopee.vn/search?keyword=TV%2043%20inch&officialMall=true",
+      "checked": "2026-12-30",
+      "until": "2027-06-28"
+    },
+    {
+      "id": "search-tv-55",
+      "vi": {
+        "name": "TV 55 inch"
+      },
+      "en": {
+        "name": "55-inch TVs"
+      },
+      "drawing": "tv",
+      "shopee": "https://shopee.vn/search?keyword=TV%2055%20inch&officialMall=true",
+      "checked": "2026-12-30",
+      "until": "2027-06-28"
+    },
+    {
+      "id": "search-tv-65",
+      "vi": {
+        "name": "TV 65 inch"
+      },
+      "en": {
+        "name": "65-inch TVs"
+      },
+      "drawing": "tv",
+      "shopee": "https://shopee.vn/search?keyword=TV%2065%20inch&officialMall=true",
+      "checked": "2026-12-30",
+      "until": "2027-06-28"
+    },
+    {
+      "id": "search-mount",
+      "vi": {
+        "name": "Giá treo TV"
+      },
+      "en": {
+        "name": "TV mounts"
+      },
+      "drawing": "stand",
+      "shopee": "https://shopee.vn/search?keyword=gi%C3%A1%20treo%20tivi&officialMall=true",
+      "checked": "2026-12-30",
+      "until": "2027-06-28"
+    },
+    {
+      "id": "search-soundbar",
+      "vi": {
+        "name": "Loa thanh"
+      },
+      "en": {
+        "name": "Soundbars"
+      },
+      "drawing": "sound",
+      "shopee": "https://shopee.vn/search?keyword=Loa%20thanh%20TV&officialMall=true",
+      "checked": "2026-12-30",
+      "until": "2027-06-28"
+    },
+    {
+      "id": "search-hdmi",
+      "vi": {
+        "name": "Cáp HDMI 2.1"
+      },
+      "en": {
+        "name": "HDMI 2.1 cables"
+      },
+      "drawing": "cable",
+      "shopee": "https://shopee.vn/search?keyword=C%C3%A1p%20HDMI%202.1&officialMall=true",
+      "checked": "2026-12-30",
+      "until": "2027-06-28"
+    }
+  ]
+}
