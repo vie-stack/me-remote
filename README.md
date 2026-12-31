@@ -20,7 +20,7 @@ Mỗi thị trường (`vn`, `world`) có:
 | Mục | Nghĩa |
 | --- | --- |
 | `countries` | Các nước thuộc thị trường này. `"*"` là mọi nước còn lại |
-| `affiliate` | Mã tiếp thị và công tắc. **Để `false` tới khi sàn duyệt ứng dụng này làm kênh của bạn** |
+| `affiliate` | Mã tiếp thị và công tắc. Shopee đang bật (`true`), AliExpress đang tắt. **Để `false` tới khi sàn duyệt ứng dụng này làm kênh của bạn** |
 | `pictures` | Cho app tải ảnh sản phẩm và ảnh gian hàng thẳng từ sàn. **Để `false` tới khi đã xem điều khoản dùng ảnh trong ứng dụng** |
 | `upgrades` | Hàng **Nâng cấp cho TV nhà bạn**: app tự chọn trên máy theo TV đã thêm, mở trang tìm kiếm. `false` là bỏ hàng này |
 | `brands` | Phần **Thương hiệu** |
@@ -120,7 +120,7 @@ The lists behind the section **Products** of the app MeRemote. The app fetches i
 Each market has:
 
 - `countries`: which are in it; `"*"` is every other one.
-- `affiliate`: the code and its switch. **Leave it `false` until the shop has approved this app as your channel.**
+- `affiliate`: the code and its switch. Shopee's is on (`true`), AliExpress's is off. **Leave it `false` until the shop has approved this app as your channel.**
 - `pictures`: lets the app load the pictures of products and of brands' stores straight from the shop. **Leave it `false` until the terms were checked for use in an app.**
 - `upgrades` (Vietnam): the row **Upgrades for your TV**, which the app makes on the phone from the TVs added there; `false` takes it away.
 - `brands`: `id`, `name`, the kind of devices in `vi` and `en` (two or three words), `checked`, and either `address` (a store's page) or `words` (a search in Shopee Mall). One may take the place of the other at any time. Beside the name the app shows its first letter. No logo goes into the app or this repository. With `shop` (the number of the store), an API key and `pictures` on, the card shows the store's own picture as Shopee's API gives it; a brand that opens a search keeps the letter.

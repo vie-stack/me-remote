@@ -86,7 +86,7 @@ test("without any key: the picks and the searches, no question asked, nothing to
     const list = listOf(r.text);
     assert.deepEqual([r.issue, asked.length, list.automatic], [[], 0, false]);
     assert.deepEqual(list.products.map((e) => e.id), ["mount-2", "search-tv-43", "search-tv-55", "search-tv-65", "search-mount", "search-soundbar", "search-hdmi"]);
-    assert.deepEqual([list.products[0].links.shopee, list.products[0].until], ["https://shopee.vn/Mau-i.1.2", "2027-03-06"]);
+    assert.deepEqual([list.products[0].links.shopee, list.products[0].until], ["https://s.shopee.vn/an_redir?origin_link=https%3A%2F%2Fshopee.vn%2FMau-i.1.2&affiliate_id=17397170520", "2027-03-06"]);
     // Again with nothing new: the file is not touched.
     assert.equal((await run({ env, was: r.text, today: day(9), sources: sources((s, vn) => vn.picks.products.push(pick)) })).text, undefined);
   }
@@ -108,7 +108,7 @@ test("searches: the one address, 180 days, a real product takes the place of its
   const searches = list.products.filter((e) => e.search);
   // No kind has soundbars: that card stays whatever is found.
   assert.deepEqual(searches.map((e) => e.id), ["search-mount", "search-soundbar"]);
-  assert.deepEqual([searches[1].links.shopee, dayNumber(searches[0].until) - dayNumber(searches[0].checked)], ["https://shopee.vn/search?keyword=Loa%20thanh%20TV&officialMall=true", 180]);
+  assert.deepEqual([searches[1].links.shopee, dayNumber(searches[0].until) - dayNumber(searches[0].checked)], ["https://s.shopee.vn/an_redir?origin_link=https%3A%2F%2Fshopee.vn%2Fsearch%3Fkeyword%3DLoa%2520thanh%2520TV%26officialMall%3Dtrue&affiliate_id=17397170520", 180]);
   assert.equal(shownOn(list, TODAY, "VN").brands.find((b) => b.id === "sony").search, true);
   const card = (o) => sources((s, vn) => Object.assign(vn.searches.cards[0], o));
   assert.ok(readSources(card({ words: "tv box iptv trọn đời" })).problems.length);
@@ -263,7 +263,10 @@ test("one market's fault leaves the other alone, and a fault in sources.json cha
 
 test("a switch in sources.json is what the list says", async () => {
   const at = JSON.parse((await run({ env: {} })).text);
-  assert.deepEqual([at.shopeeAffiliate.on, at.pictures], [false, false]);
+  // As they stand: Shopee's code is on, AliExpress's programme and the pictures are off.
+  assert.deepEqual([at.shopeeAffiliate.on, at.pictures, JSON.parse(sources()).markets.world.affiliate.on], [true, false, false]);
+  const off = listOf((await run({ env: {}, sources: sources((s, vn) => (vn.affiliate.on = false)) })).text);
+  assert.ok([...off.brands, ...off.products].every((e) => !e.affiliate && e.links.shopee.startsWith("https://shopee.vn/")));
   const on = listOf((await run({ env: {}, sources: sources((s, vn) => ((vn.affiliate.on = true), (vn.pictures = true))) })).text);
   assert.ok([...on.brands, ...on.products].every((e) => e.affiliate && e.links.shopee.startsWith("https://s.shopee.vn/an_redir?")));
 });
