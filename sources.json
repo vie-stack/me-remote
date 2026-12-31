@@ -5,7 +5,7 @@
     "vn": {
       "countries": ["VN"],
       "shop": "shopee",
-      "affiliate": { "code": "17397170520", "on": false },
+      "affiliate": { "code": "17397170520", "on": true },
       "pictures": false,
       "upgrades": true,
       "brands": [
